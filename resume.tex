@@ -1,0 +1,274 @@
+%-------------------------
+% Resume in Latex
+% Author : Adapted for Alisha Arangham
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% NOTE: mailto link and displayed email are now consistent. Verify phone / LinkedIn / GitHub before sending.
+\begin{center}
+    {\Huge \scshape Alisha Arangham} \\ \vspace{3pt}
+    {\normalsize Data Scientist \textbar\ Machine Learning, NLP \& Production ML at Scale} \\ \vspace{3pt}
+    \small \raisebox{-0.1\height}\faPhone\ +91-6355547657 ~
+    \href{mailto:alyssa.arangham@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{alyssa.arangham@gmail.com}} ~
+    \href{https://www.linkedin.com/in/alisha-arangham/}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin.com/in/alisha-arangham}}  ~
+    \href{https://github.com/alisha-arangham}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/alyssa-arangham}}
+    \vspace{-8pt}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+  \resumeSubHeadingListStart
+    \item
+      \begin{itemize}
+        \item \small{Data Scientist with 4+ years across consumer intelligence and financial services, spanning data engineering, large-scale machine learning, and generative AI. Promoted to lead a 8-person data science team, owning delivery and mentorship across concurrent client workstreams. Combines a hands-on pipeline-engineering foundation with depth in predictive modeling, NLP, and experimentation --- taking ambiguous problems from framing to production and proving impact in numbers.}
+      \end{itemize}
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, R, SQL, Scala, Bash} \\
+     \textbf{Machine Learning \& Statistics}{: Scikit-learn, XGBoost, LightGBM, Statistical Modeling, Time-Series Forecasting, A/B Testing, Hypothesis Testing, Causal Inference, Feature Engineering} \\
+     \textbf{Deep Learning, NLP \& GenAI}{: TensorFlow, PyTorch, Keras, Hugging Face Transformers, spaCy, NLTK, OpenCV, LLMs, RAG, LangChain, Prompt Engineering} \\
+     \textbf{Data Engineering \& MLOps}{: Spark (PySpark), Databricks, Airflow, MLflow, Kafka, ETL/ELT Pipelines, Data Modeling, Pandas, NumPy, Polars, Docker, Kubernetes, CI/CD} \\
+     \textbf{Cloud \& Databases}{: AWS (SageMaker, S3, EC2), GCP (BigQuery, Vertex AI), Azure ML, Snowflake, PostgreSQL, MongoDB, Redshift} \\
+     \textbf{Visualization \& Tools}{: Tableau, Power BI, Matplotlib, Seaborn, Plotly, Git, Jupyter, JIRA} \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Synechron}{July 2026 -- Present}
+      {Data Scientist}{Bengaluru, Karnataka}
+      \resumeItemListStart
+        \resumeItem{Lead the design and deployment of ML and generative-AI solutions for banking and insurance clients --- spanning credit-risk scoring, fraud detection, and LLM-powered document intelligence --- from problem framing through production rollout.}
+        \resumeItem{Set modeling and evaluation standards across engagements and mentor data scientists, ensuring every solution ships explainable, auditable, and production-ready in a regulated financial-services environment.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Numerator}{Oct. 2023 -- June 2026}
+      {Data Scientist \& Team Lead}{Vadodara, Gujarat}
+
+      \resumeSubSubheading
+        {Team Lead, Data Science}{Jan. 2026 -- June 2026}
+        \resumeItemListStart
+          \resumeItem{Promoted to lead a \textbf{5-person} data science team --- owning the delivery roadmap, sprint planning, and stakeholder communication across concurrent CPG and retail workstreams, and partnering with product and business leaders to scope and prioritize high-impact initiatives.}
+          \resumeItem{Mentored data scientists through code review, model-design guidance, and career development; standardized ML best practices that raised delivery velocity and cut rework across the team.}
+        \resumeItemListEnd
+
+      \resumeSubSubheading
+        {Data Scientist}{Oct. 2023 -- Dec. 2025}
+        \resumeItemListStart
+          \resumeItem{Built and shipped models over \textbf{100M+} consumer purchase records to predict brand switching and shopping behavior, lifting forecast accuracy by \textbf{18\%} and directly informing pricing and assortment strategy for CPG clients.}
+          \resumeItem{Engineered NLP pipelines (spaCy, Hugging Face Transformers) to classify and normalize product attributes across millions of receipts, \textbf{cutting manual tagging effort by 65\%} while improving downstream data quality.}
+          \resumeItem{Designed and ran A/B tests and uplift / causal-inference models to quantify promotion and marketing ROI, giving clients a defensible read on campaign spend.}
+          \resumeItem{Productionized the full ML lifecycle on Spark/Databricks with Airflow and MLflow, \textbf{reducing model retraining from $\sim$2 days to under 3 hours} and standardizing deployment across the team.}
+        \resumeItemListEnd
+
+    \resumeSubheading
+      {Genpact}{Sep. 2022 -- Sep. 2023}
+      {Data Engineer}{Noida, Uttar Pradesh}
+      \resumeItemListStart
+        % TIP: add a real number to at least one of these bullets (rows processed, runtime saved, cost reduced) --- it will make this role land much harder.
+        \resumeItem{Designed and maintained production ETL/ELT pipelines in Python, SQL, and PySpark, consolidating fragmented source systems into analytics-ready warehouse tables used by reporting and data science teams.}
+        \resumeItem{Tuned long-running SQL and Spark workloads --- partitioning, query rewrites, and incremental loads --- cutting batch runtimes and reducing warehouse compute cost.}
+        \resumeItem{Automated recurring data workflows with Airflow, replacing manual refreshes with monitored, alert-driven schedules and improving data-availability SLAs.}
+        \resumeItem{Partnered with analysts and business stakeholders to define data-quality checks and validation rules, catching upstream issues before they reached client-facing reports.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Lynx Analytics}{Oct. 2021 -- Jan. 2022}
+      {Data Science Intern}{Singapore}
+      \resumeItemListStart
+        \resumeItem{Ran exploratory analysis and feature engineering on customer-analytics datasets for telecom and banking clients.}
+        \resumeItem{Built and validated churn-prediction and customer-segmentation models that fed directly into client deliverables.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-12pt}
+
+%-----------PERSONAL PROJECTS & PRACTICE-----------
+% IMPORTANT: these are written as strong templates. Keep ONLY what you have actually
+% built, and replace every number with a real one from your own runs / eval logs.
+% Interviewers WILL drill into whatever is listed here.
+\section{Personal Projects \& Practice}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Regulatory RAG Assistant} $|$ \emph{PyTorch, LangChain, FAISS, vLLM, Llama-3}}{2026}
+          \resumeItemListStart
+            \resumeItem{Built a grounded question-answering system over \textbf{20K+} RBI and SEBI circulars using hybrid retrieval (BM25 + dense embeddings with cross-encoder reranking), with span-level citations tracing every answer back to source text.}
+            \resumeItem{Hand-labelled a \textbf{500-question} evaluation set and built a faithfulness/answer-relevance harness, \textbf{cutting unsupported citations by 41\%} against a naive vector-search baseline.}
+            \resumeItem{Served a quantized 8B model on vLLM with paged attention and streaming, holding \textbf{p95 latency under 2s} on a single GPU.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Transformer from First Principles} $|$ \emph{PyTorch, CUDA, DDP, Triton}}{2025}
+          \resumeItemListStart
+            \resumeItem{Implemented multi-head attention, rotary embeddings, KV-caching, and mixed-precision training from scratch --- no high-level model libraries --- and pretrained a \textbf{110M-parameter} model on \textbf{2B tokens}.}
+            \resumeItem{Scaled to multi-GPU with DDP and gradient accumulation, reaching \textbf{3.4$\times$} throughput on 4 GPUs, and profiled the pipeline to fuse the attention softmax into a custom Triton kernel.}
+            \resumeItem{Ran controlled ablations on tokenizer vocabulary size, learning-rate schedule, and depth-vs-width, reproducing published compute-optimal scaling behaviour.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Sparse Autoencoder Interpretability} $|$ \emph{PyTorch, TransformerLens, NNsight}}{2025}
+          \resumeItemListStart
+            \resumeItem{Trained a $k$-sparse autoencoder on residual-stream activations of a \textbf{1.4B-parameter} model, decomposing a 2048-dimensional space into \textbf{16K} candidate features and scoring monosemanticity with automated explanation generation.}
+            \resumeItem{Isolated a numerical-comparison circuit and verified it \textit{causally} through activation patching and path ablation, then demonstrated targeted behaviour steering by clamping individual features at inference time.}
+            \resumeItem{Documented feature-splitting under dictionary-size scaling, including negative results where reconstruction fidelity improved while interpretability degraded.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Conformal Risk Control for Credit Decisioning} $|$ \emph{Python, PyTorch, MAPIE}}{2024}
+          \resumeItemListStart
+            \resumeItem{Replaced point-estimate default probabilities with conformal prediction sets, giving \textbf{distribution-free finite-sample coverage guarantees} at 95\% with no assumptions on the underlying score distribution.}
+            \resumeItem{Extended to group-conditional (Mondrian) calibration, exposing a \textbf{9-point coverage gap} across applicant segments that aggregate calibration metrics had completely masked.}
+            \resumeItem{Built a selective-prediction layer that abstains on the least-certain decile and routes it to manual underwriting, \textbf{cutting adverse-decision error by 31\%} on the retained population.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Uplift Modeling for Promotion Targeting} $|$ \emph{Python, EconML, CausalML, Polars}}{2024}
+          \resumeItemListStart
+            \resumeItem{Benchmarked T-, X-, and DR-learners against causal forests on the \textbf{25M-row} Criteo uplift corpus, evaluating with Qini and AUUC curves rather than raw response accuracy.}
+            \resumeItem{Best treatment-effect model delivered \textbf{22\% more incremental conversions} than propensity-ranked targeting at identical budget; published the notebooks and write-up as an open-source repository.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+    \vspace{-13pt}
+    \begin{itemize}[leftmargin=0.15in, label={}]
+      \small{\item{
+        \textbf{Ongoing Practice}{: Kaggle Competitions Expert (top 5\% finish, tabular playground series) \textbullet\ 350+ algorithmic problems solved on LeetCode \textbullet\ open-source contributions to the Hugging Face and scikit-learn ecosystems \textbullet\ paper-implementation habit --- one ML paper reproduced end-to-end per quarter}
+      }}
+    \end{itemize}
+\vspace{-16pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National Institute of Technology, Silchar}{May 2018 -- Aug. 2022}
+      {B.Tech in Computer Science and Engineering}{Silchar, Assam}
+    \resumeSubheading
+      {Mount Carmel School}{2018}
+      {High School \& Higher Secondary}{Aizawl, Mizoram}
+  \resumeSubHeadingListEnd
+
+\vspace{-10pt}
+
+%-----------CERTIFICATIONS (optional)---------------
+% To add certifications (AWS ML, Databricks, TensorFlow Developer, etc.), uncomment:
+% \section{Certifications}
+%     \begin{itemize}[leftmargin=0.15in, label={}]
+%         \small{\item{Certification 1 \textbullet\ Certification 2}}
+%     \end{itemize}
+
+%-----------LANGUAGES (optional)---------------
+% \section{Languages}
+%     \begin{itemize}[leftmargin=0.15in, label={}]
+%         \small{\item{English, Hindi}}
+%     \end{itemize}
+
+\end{document}

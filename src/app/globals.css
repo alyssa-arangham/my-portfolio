@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN SYSTEM — "An AI scientist's personal laboratory"
+   Bright, purple-based, glassmorphic. Light mode only, by design.
+   ========================================================================== */
+
+@theme {
+  /* --- Surfaces: off-white → lavender, never white-white, never black ---- */
+  --color-canvas: #fdfcff;
+  --color-canvas-2: #f8f4ff;
+  --color-canvas-3: #f1e9ff;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fbfaff;
+
+  /* --- Ink: deep plum rather than black -------------------------------- */
+  --color-ink: #1b1130;
+  --color-ink-2: #4a3b6b;
+  --color-ink-3: #7a6c99;
+  --color-ink-4: #a99cc4;
+
+  /* --- Brand violet ramp (also the sequential data ramp) ---------------- */
+  --color-violet-50: #f7f2ff;
+  --color-violet-100: #ede4fd;
+  --color-violet-200: #dcc9fb;
+  --color-violet-300: #c4a5f6;
+  --color-violet-400: #a77bee;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+
+  /* --- Neon accents. Glow/decoration only — never body text ------------- */
+  --color-neon: #a855f7;
+  --color-neon-soft: #c084fc;
+  --color-neon-bright: #d8b4fe;
+
+  /* --- DATA VISUALIZATION -----------------------------------------------
+     Validated with the dataviz palette validator against surface #FBFAFF:
+       categorical, --pairs all → worst CVD ΔE 10.2 (deutan), normal 28.0,
+       all slots >= 3:1 contrast. Assign in fixed order, never cycled.
+     Slot 4 is adjacent-form only (bars/stacks/lines), not scatter/network. */
+  --color-series-1: #6d28d9;
+  --color-series-2: #c2410c;
+  --color-series-3: #0e9f6e;
+  --color-series-4: #1d4ed8;
+
+  /* Ordinal violet — 5 discrete steps. Validated: monotone L, ΔL >= 0.06,
+     light end 2.01:1 vs surface, hue spread 9°. */
+  --color-ord-1: #c4a5f6;
+  --color-ord-2: #a77bee;
+  --color-ord-3: #8b5cf6;
+  --color-ord-4: #6d28d9;
+  --color-ord-5: #4c1d95;
+
+  /* De-emphasis gray for the emphasis form (one hue + gray). */
+  --color-muted-mark: #b9b1cc;
+
+  /* Chart chrome */
+  --color-grid: #ece5f7;
+  --color-axis: #d6cbe9;
+
+  /* --- Type ------------------------------------------------------------- */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* --- Elevation: soft violet shadows, never neutral gray --------------- */
+  --shadow-glass: 0 1px 2px rgba(27, 17, 48, 0.04), 0 8px 24px -8px rgba(109, 40, 217, 0.14);
+  --shadow-lift: 0 2px 4px rgba(27, 17, 48, 0.04), 0 24px 48px -16px rgba(109, 40, 217, 0.22);
+  --shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.16), 0 12px 40px -8px rgba(168, 85, 247, 0.32);
+
+  --radius-card: 20px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Set by CustomCursor once a fine pointer is confirmed. */
+    --cursor-x: 50vw;
+    --cursor-y: 50vh;
+  }
+
+  * {
+    border-color: color-mix(in oklab, var(--color-violet-200) 60%, transparent);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto; /* Lenis owns smooth scrolling */
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-violet-500) 26%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Focus ring — visible, on-brand, keyboard-only. */
+  :focus-visible {
+    outline: 2px solid var(--color-violet-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-canvas-2); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--color-violet-300), var(--color-violet-500));
+    border-radius: 99px;
+    border: 2px solid var(--color-canvas-2);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-violet-600); }
+
+  /* Hide the native cursor only where a custom one can actually track it:
+     fine pointer + motion allowed. Touch and reduced-motion keep the OS cursor. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   COMPONENT UTILITIES
+   ========================================================================== */
+
+@layer utilities {
+  /* --- Glassmorphism ---------------------------------------------------- */
+  .glass {
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(251, 250, 255, 0.68) 100%
+    );
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(247, 242, 255, 0.85) 100%
+    );
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Hairline violet edge that catches the light on the top-left. */
+  .edge-light {
+    position: relative;
+  }
+  .edge-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 1),
+      rgba(196, 165, 246, 0.5) 40%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* --- Gradient text ---------------------------------------------------- */
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      var(--color-violet-900) 0%,
+      var(--color-violet-600) 45%,
+      var(--color-neon) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-soft {
+    background: linear-gradient(
+      100deg,
+      var(--color-ink) 0%,
+      var(--color-violet-700) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* --- Ambient lab lighting -------------------------------------------- */
+  .aurora {
+    background:
+      radial-gradient(60% 55% at 12% 8%, rgba(168, 85, 247, 0.20) 0%, transparent 60%),
+      radial-gradient(50% 50% at 88% 4%, rgba(124, 58, 237, 0.16) 0%, transparent 62%),
+      radial-gradient(65% 60% at 50% 100%, rgba(196, 165, 246, 0.24) 0%, transparent 65%);
+  }
+
+  /* Blueprint grid — the "lab bench" surface. */
+  .lab-grid {
+    background-image:
+      linear-gradient(to right, rgba(109, 40, 217, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(109, 40, 217, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* A soft spotlight that follows the cursor, for section backdrops. */
+  .cursor-spotlight {
+    background: radial-gradient(
+      420px circle at var(--cursor-x) var(--cursor-y),
+      rgba(168, 85, 247, 0.10),
+      transparent 70%
+    );
+  }
+
+  .glow-violet {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* --- Chrome type ------------------------------------------------------ */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Screen-reader-only, for the accessible text behind kinetic type. */
+  .sr-only-abs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-14px) }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7 }
+  70% { transform: scale(1.6); opacity: 0 }
+  100% { transform: scale(1.6); opacity: 0 }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0 }
+  100% { background-position: 200% 0 }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0) }
+  to { transform: translateX(-50%) }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -1000 }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0) }
+  10% { transform: translate(-2%, -3%) }
+  30% { transform: translate(3%, -2%) }
+  50% { transform: translate(-1%, 2%) }
+  70% { transform: translate(2%, 1%) }
+  90% { transform: translate(-3%, 1%) }
+}
+
+.animate-float-slow { animation: float-slow 7s var(--ease-in-out-quart) infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-dash-flow { animation: dash-flow 12s linear infinite; }
+
+/* ==========================================================================
+   REDUCED MOTION — honour it properly, not with a blanket 0.01ms hack that
+   breaks scroll-triggered reveals and leaves content invisible.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-dash-flow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
