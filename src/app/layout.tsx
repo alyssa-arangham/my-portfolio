@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 import { identity } from "@/content/resume";
+import { SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -24,7 +25,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const SITE_URL = "https://alisha-arangham.vercel.app";
 const DESCRIPTION =
   "Data Scientist with 4+ years across consumer intelligence and financial services — large-scale machine learning, NLP, and generative AI, taken from problem framing to production.";
 

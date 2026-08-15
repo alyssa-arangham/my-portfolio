@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { navItems } from "@/content/resume";
-
-const SITE_URL = "https://alisha-arangham.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return navItems.map((item) => ({
